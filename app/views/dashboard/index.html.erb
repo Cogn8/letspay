@@ -1,0 +1,35 @@
+
+<h1>Dashboard</h1>
+<div class='summary-cards'>
+  <div class='card'>Users: 12,340 ↑ 3.2%</div>
+  <div class='card'>Payments: 1,240 ↓ 1.7%</div>
+  <div class='card'>Escrow Balance: $24,500 ↑ 2.3%</div>
+  <div class='card'>Failed Payments: 25 ↑ 0.8%</div>
+</div>
+
+<h2>Payments Overview</h2>
+<%= bar_chart Payment.group_by_month(:created_at).count %>
+
+<h2>Recent Payments</h2>
+<table>
+  <thead>
+    <tr><th>User</th><th>Amount</th><th>Status</th><th>Date</th></tr>
+  </thead>
+  <tbody>
+    <% @payments.each do |payment| %>
+      <tr>
+        <td><%= payment.user.email %></td>
+        <td><%= number_to_currency(payment.amount) %></td>
+        <td><%= payment.status %></td>
+        <td><%= payment.created_at.to_date %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<h2>Recent Activity</h2>
+<ul>
+  <% @activities.each do |activity| %>
+    <li><%= activity.description %> - <%= activity.created_at.to_s(:short) %></li>
+  <% end %>
+</ul>
